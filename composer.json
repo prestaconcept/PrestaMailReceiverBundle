@@ -23,7 +23,7 @@
     "symfony/yaml": "^6.3|^7.0"
   },
   "require-dev": {
-    "phpstan/phpstan": "^1.10",
+    "phpstan/phpstan": "^2.1",
     "phpunit/phpunit": "^9.5",
     "phpspec/prophecy-phpunit": "^2.0",
     "symfony/browser-kit": "^6.3|^7.0",
