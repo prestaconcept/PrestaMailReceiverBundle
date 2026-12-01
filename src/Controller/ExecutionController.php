@@ -17,7 +17,7 @@ final class ExecutionController extends CRUDController
 {
     public function downloadEvaluationErrorAction(int $evaluationId, Request $request): Response
     {
-        $id = $request->get($this->admin->getIdParameter());
+        $id = $request->attributes->get($this->admin->getIdParameter());
         $object = $this->admin->getObject($id);
         if (!$object instanceof Execution) {
             throw $this->createNotFoundException(sprintf('unable to find the object with id: %s', $id));
@@ -36,7 +36,7 @@ final class ExecutionController extends CRUDController
 
     public function downloadResultErrorAction(int $resultId, Request $request): Response
     {
-        $id = $request->get($this->admin->getIdParameter());
+        $id = $request->attributes->get($this->admin->getIdParameter());
         $object = $this->admin->getObject($id);
         if (!$object instanceof Execution) {
             throw $this->createNotFoundException(sprintf('unable to find the object with id: %s', $id));

@@ -1,7 +1,10 @@
 parameters:
     level: 6
+    # Version minimale supportée par le bundle
+    phpVersion: 80100
     paths:
         - src/
     ignoreErrors:
         - '{\:\:\$id is never written, only read.}'
+        - '{\:\:\$id \(int\|null\) is never assigned int so it can be removed from the property type.}'
         - '{\:\:\$errorNames has no type specified.}'

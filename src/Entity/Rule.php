@@ -7,6 +7,7 @@ namespace Presta\MailReceiverBundle\Entity;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use SortDirection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity]
@@ -43,7 +44,7 @@ class Rule
         fetch: 'EAGER',
         orphanRemoval: true,
     )]
-    #[ORM\OrderBy(['sortOrder' => 'ASC'])]
+    #[ORM\OrderBy(['sortOrder' => SortDirection::Ascending])]
     #[Assert\Count(min: 1, groups: ['RuleEdit'])]
     #[Assert\Valid]
     private $conditions;
@@ -64,7 +65,7 @@ class Rule
         fetch: 'EAGER',
         orphanRemoval: true,
     )]
-    #[ORM\OrderBy(['sortOrder' => 'ASC'])]
+    #[ORM\OrderBy(['sortOrder' => SortDirection::Ascending])]
     #[Assert\Count(min: 1, groups: ['RuleEdit'])]
     #[Assert\Valid]
     private $actions;

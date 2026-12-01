@@ -27,7 +27,7 @@ final class RuleController extends CRUDController
 
     public function conditionAddAction(string $type, Request $request): Response
     {
-        $id = $request->get($this->admin->getIdParameter());
+        $id = $request->attributes->get($this->admin->getIdParameter());
         $object = $this->admin->getObject($id);
         if (!$object instanceof Rule) {
             throw $this->createNotFoundException(sprintf('unable to find the object with id: %s', $id));
@@ -56,7 +56,7 @@ final class RuleController extends CRUDController
 
     public function actionAddAction(string $type, Request $request): Response
     {
-        $id = $request->get($this->admin->getIdParameter());
+        $id = $request->attributes->get($this->admin->getIdParameter());
         $object = $this->admin->getObject($id);
         if (!$object instanceof Rule) {
             throw $this->createNotFoundException(sprintf('unable to find the object with id: %s', $id));

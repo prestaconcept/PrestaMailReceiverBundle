@@ -39,7 +39,7 @@ final class ArchiveEmailCommand extends Command
             $this->logger->log(
                 $count > 0 ? LogLevel::INFO : LogLevel::DEBUG,
                 'Removed emails matching archive config rules.',
-                ['status' => $status, 'since' => $since, 'date' => $date->format(DATE_ISO8601), 'count' => $count]
+                ['status' => $status, 'since' => $since, 'date' => $date->format('Y-m-d\TH:i:sO'), 'count' => $count]
             );
         }
 
