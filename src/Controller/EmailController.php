@@ -35,7 +35,7 @@ final class EmailController extends CRUDController
     {
         $this->admin->checkAccess('setStatus');
 
-        $status = $request->get('status');
+        $status = $request->request->get('status') ?? $request->query->get('status');
 
         if ($status === null) {
             $this->addFlash('sonata_flash_info', $this->setStatusFlashMessage('no_status'));

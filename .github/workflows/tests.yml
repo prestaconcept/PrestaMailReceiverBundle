@@ -26,6 +26,9 @@ jobs:
           - php-version: "8.4"
             symfony-version: "7.3.*"
             extensions: mailparse
+          - php-version: "8.5"
+            symfony-version: "7.4.*"
+            extensions: mailparse
 
     steps:
       - name: "Checkout"

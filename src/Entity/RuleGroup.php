@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Presta\MailReceiverBundle\Repository\RuleGroupRepository;
+use SortDirection;
 
 #[ORM\Entity(repositoryClass: RuleGroupRepository::class)]
 #[ORM\Table(name: 'presta_mail_receiver_rule_group')]
@@ -37,7 +38,7 @@ class RuleGroup
         fetch: 'EAGER',
         orphanRemoval: true,
     )]
-    #[ORM\OrderBy(['sortOrder' => 'ASC'])]
+    #[ORM\OrderBy(['sortOrder' => SortDirection::Ascending])]
     private $rulesElements;
 
     public function __construct()

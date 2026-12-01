@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Presta\MailReceiverBundle\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use PhpMimeMailParser\Attachment;
 use PhpMimeMailParser\Parser;
@@ -64,9 +64,9 @@ class Email
     private $raw;
 
     /**
-     * @var DateTime
+     * @var DateTimeImmutable
      */
-    #[ORM\Column(name: 'sent_at', type: 'datetime', nullable: false)]
+    #[ORM\Column(name: 'sent_at', type: 'datetime_immutable', nullable: false)]
     private $sentAt;
 
     /**
@@ -80,7 +80,7 @@ class Email
         ?string $sender,
         ?string $recipient,
         ?string $body,
-        ?DateTime $sentAt,
+        ?DateTimeImmutable $sentAt,
         string $raw
     ) {
         $this->subject = $subject;
@@ -88,7 +88,7 @@ class Email
         $this->body = $body;
         $this->recipient = $recipient;
         $this->raw = $raw;
-        $this->sentAt = $sentAt ?: new DateTime();
+        $this->sentAt = $sentAt ?: new DateTimeImmutable();
     }
 
     public static function fromRaw(string $raw): self
@@ -100,7 +100,7 @@ class Email
             $parser->getAddresses('from')[0]['address'] ?? null,
             $parser->getAddresses('to')[0]['address'] ?? null,
             $parser->getMessageBody(),
-            $parser->getHeader('date') ? new DateTime($parser->getHeader('date')) : null,
+            $parser->getHeader('date') ? new DateTimeImmutable($parser->getHeader('date')) : null,
             $parser->getData()
         );
     }
@@ -140,7 +140,7 @@ class Email
         return $this->raw;
     }
 
-    public function getSentAt(): DateTime
+    public function getSentAt(): DateTimeImmutable
     {
         return $this->sentAt;
     }
